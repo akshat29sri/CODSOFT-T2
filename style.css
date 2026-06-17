@@ -1,0 +1,215 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #17202a;
+    background:
+        linear-gradient(135deg, rgba(33, 124, 115, 0.14), rgba(229, 119, 71, 0.12)),
+        #f7f9fb;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.app {
+    width: min(980px, 100%);
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.atm-panel,
+.history-panel {
+    background: #ffffff;
+    border: 1px solid #dfe7ee;
+    border-radius: 8px;
+    box-shadow: 0 18px 45px rgba(23, 32, 42, 0.1);
+}
+
+.atm-panel {
+    padding: 28px;
+}
+
+.history-panel {
+    padding: 20px;
+}
+
+.header,
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+}
+
+.header {
+    margin-bottom: 24px;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: #217c73;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+h1,
+h2 {
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+h2 {
+    font-size: 1.15rem;
+}
+
+.status-badge {
+    min-width: 76px;
+    border-radius: 999px;
+    background: #17202a;
+    color: #ffffff;
+    padding: 10px 14px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.balance-band {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 22px;
+    padding: 22px;
+    border-radius: 8px;
+    background: #eef7f5;
+    border: 1px solid #d3e8e5;
+}
+
+.balance-band span {
+    color: #5f6f7a;
+    font-size: 0.9rem;
+}
+
+.balance-band strong {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.05;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+input {
+    width: 100%;
+    border: 1px solid #c9d5df;
+    border-radius: 6px;
+    padding: 13px 14px;
+    font: inherit;
+    background: #fbfdff;
+}
+
+input:focus {
+    outline: 3px solid rgba(33, 124, 115, 0.18);
+    border-color: #217c73;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+}
+
+button {
+    border: 0;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(33, 124, 115, 0.25);
+    outline-offset: 2px;
+}
+
+#withdrawBtn {
+    background: #e57747;
+    color: #ffffff;
+}
+
+#depositBtn {
+    background: #217c73;
+    color: #ffffff;
+}
+
+#checkBalanceBtn,
+#clearHistoryBtn {
+    background: #edf3f7;
+    color: #17202a;
+}
+
+.message {
+    min-height: 48px;
+    margin: 18px 0 0;
+    padding: 14px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.message.success {
+    color: #135e55;
+    background: #e8f5f2;
+}
+
+.message.error {
+    color: #a33b1f;
+    background: #fff0ea;
+}
+
+.history-list {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.history-list li {
+    padding: 14px;
+    border-radius: 8px;
+    background: #f4f8fa;
+    border: 1px solid #e1ebf0;
+    color: #344652;
+}
+
+@media (max-width: 760px) {
+    body {
+        padding: 16px;
+        place-items: start center;
+    }
+
+    .app,
+    .actions {
+        grid-template-columns: 1fr;
+    }
+
+    .atm-panel {
+        padding: 22px;
+    }
+
+    .header {
+        align-items: flex-start;
+    }
+}

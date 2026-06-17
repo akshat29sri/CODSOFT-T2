@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Interface</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <section class="atm-panel" aria-labelledby="page-title">
+            <div class="header">
+                <div>
+                    <p class="eyebrow">CODSOFT Task 2</p>
+                    <h1 id="page-title">ATM Interface</h1>
+                </div>
+                <div class="status-badge">Active</div>
+            </div>
+
+            <section class="balance-band" aria-label="Account balance">
+                <span>Available Balance</span>
+                <strong id="balanceAmount">Rs. 10,000.00</strong>
+            </section>
+
+            <form id="transactionForm" class="transaction-form">
+                <label for="amountInput">Transaction amount</label>
+                <input type="number" id="amountInput" min="1" step="0.01" placeholder="Enter amount">
+
+                <div class="actions" aria-label="ATM options">
+                    <button type="button" id="withdrawBtn">Withdraw</button>
+                    <button type="button" id="depositBtn">Deposit</button>
+                    <button type="button" id="checkBalanceBtn">Check Balance</button>
+                </div>
+            </form>
+
+            <p id="message" class="message success" aria-live="polite">Welcome. Choose a transaction to begin.</p>
+        </section>
+
+        <section class="history-panel" aria-labelledby="history-title">
+            <div class="history-header">
+                <h2 id="history-title">Transaction History</h2>
+                <button type="button" id="clearHistoryBtn">Clear</button>
+            </div>
+            <ul id="historyList" class="history-list">
+                <li>No transactions yet.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
